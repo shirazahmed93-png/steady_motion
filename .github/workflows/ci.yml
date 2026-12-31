@@ -1,0 +1,30 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        flutter: ["3.32.0", "stable"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Get Flutter
+        run: |
+          git clone --depth 1 --branch "${{ matrix.flutter }}" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+      - run: flutter pub get
+      - run: flutter analyze lib test
+      - run: flutter test
+      - name: Formatting and publish check
+        if: matrix.flutter == 'stable'
+        run: |
+          dart format --output=none --set-exit-if-changed .
+          flutter pub publish --dry-run

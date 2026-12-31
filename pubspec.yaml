@@ -1,0 +1,30 @@
+name: steady_motion
+description: >-
+  Motion for real actions in Flutter: async buttons that block double taps,
+  hold to confirm, rolling amounts, tilt cards and skeletons. Accessible, no dependencies.
+version: 0.1.0
+repository: https://github.com/shirazahmed93-png/steady_motion
+issue_tracker: https://github.com/shirazahmed93-png/steady_motion/issues
+topics:
+  - animation
+  - ui
+  - widget
+  - accessibility
+  - button
+
+screenshots:
+  - description: A ferry ticket screen that uses every widget.
+    path: doc/screenshot.png
+
+environment:
+  sdk: ^3.8.0
+  flutter: ">=3.32.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_lints: ">=5.0.0 <7.0.0"
+  flutter_test:
+    sdk: flutter

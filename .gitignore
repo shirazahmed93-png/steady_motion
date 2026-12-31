@@ -1,0 +1,11 @@
+.dart_tool/
+.flutter-plugins*
+build/
+coverage/
+pubspec.lock
+.idea/
+*.iml
+.env*
+*.jks
+*.keystore
+key.properties
